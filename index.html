@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18283b">
+  <title>Still Building: The Signal Hunt</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-wrap">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">A story about failure, learning, and passing it on</p>
+        <h1>Still Building</h1>
+      </div>
+      <p class="top-note">A failed plan is not the end of the story.</p>
+    </header>
+
+    <nav id="story-progress" class="story-progress" aria-label="Story progress">
+      <span data-stage="opening">01 · The sign</span>
+      <span data-stage="creek">02 · The creek</span>
+      <span data-stage="robot">03 · Robotics</span>
+      <span data-stage="cad">04 · CAD</span>
+      <span data-stage="lab">05 · UW lab</span>
+    </nav>
+
+    <section class="game-frame" aria-label="Still Building game">
+      <canvas id="game" width="960" height="540" aria-label="Game scene"></canvas>
+      <section id="cad-review" class="timing-panel" aria-live="polite" hidden>
+        <p class="eyebrow">Live assembly review</p>
+        <h2>Catch the moving constraint</h2>
+        <p id="cad-step-label" class="timing-step"></p>
+        <div class="timing-track" aria-hidden="true">
+          <span id="cad-target-window" class="timing-window"></span>
+          <span id="cad-needle" class="timing-needle"></span>
+        </div>
+        <p class="timing-instruction">Press <kbd>E</kbd> when the node enters the amber window.</p>
+        <p class="timing-hint">Misses cost no parts. Wait for the next pass.</p>
+      </section>
+      <aside id="signal-hud" class="signal-hud" aria-live="polite" hidden>
+        <div class="signal-hud-head"><span>LIVE SIGNAL</span><strong id="signal-value">-60 dBm</strong></div>
+        <div class="signal-meter"><span id="signal-meter-fill"></span><i></i></div>
+        <div id="signal-samples" class="signal-samples"><span></span><span></span><span></span></div>
+        <p>Press E near the peak</p>
+      </aside>
+      <div id="dialogue" class="dialogue" hidden>
+        <div class="dialogue-card">
+          <p class="eyebrow" id="dialogue-kicker"></p>
+          <h2 id="dialogue-title"></h2>
+          <p id="dialogue-text"></p>
+          <button id="dialogue-button" class="primary-button">Keep going</button>
+        </div>
+      </div>
+      <div id="puzzle" class="puzzle-layer" hidden>
+        <section class="puzzle-card" role="dialog" aria-modal="true" aria-labelledby="puzzle-title">
+          <p class="eyebrow" id="puzzle-kicker"></p>
+          <h2 id="puzzle-title"></h2>
+          <p class="puzzle-instructions" id="puzzle-description"></p>
+          <canvas id="bridge-builder" class="build-canvas" width="760" height="300" aria-label="Place the bridge materials across the creek" hidden></canvas>
+          <p id="puzzle-feedback" class="puzzle-feedback" aria-live="polite"></p>
+          <button id="puzzle-done" class="primary-button" hidden>Continue</button>
+        </section>
+      </div>
+      <div id="title-screen" class="title-screen">
+        <div class="title-card">
+          <p class="eyebrow">An interactive story about learning by doing</p>
+          <h2>Still Building</h2>
+          <p>When the bridge disappears, what remains is the choice to try again, learn together, and keep asking questions.</p>
+          <button id="start-button" class="primary-button">Start</button>
+        </div>
+      </div>
+      <div id="ending-screen" class="ending-screen" hidden>
+        <section class="ending-card" role="dialog" aria-modal="true" aria-labelledby="ending-title">
+          <p class="eyebrow">End of this chapter</p>
+          <h2 id="ending-title">Still Building</h2>
+          <p class="ending-lead">The bridge is gone. The robot became simpler. The CAD files were never finished. The signal is still changing.</p>
+          <div class="ending-themes">
+            <article><span>01</span><p>Failure made the plan visible.</p></article>
+            <article><span>02</span><p>Trying together made the next version possible.</p></article>
+            <article><span>03</span><p>Learning meant becoming someone who could pass knowledge on.</p></article>
+          </div>
+          <p class="ending-explanation">This story does not end with a perfect answer because the work that shaped me never really ends. Finished projects become tools, starting points, and memories. The next question is already waiting.</p>
+          <p class="ending-final">I’m still figuring it out. I still want to see if it works.</p>
+          <button id="replay-button" class="primary-button">Replay the story</button>
+        </section>
+      </div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </section>
+
+    <footer class="controls">
+      <span class="standard-control"><kbd>A</kbd><kbd>D</kbd> / arrows to move</span>
+      <span class="standard-control"><kbd>Space</kbd> jump (hold higher)</span>
+      <span class="standard-control"><kbd>Shift</kbd> to dash</span>
+      <span class="standard-control"><kbd>E</kbd> interact / time actions</span>
+      <span id="cad-drive-controls" hidden><kbd>W</kbd><kbd>S</kbd> drive <kbd>A</kbd><kbd>D</kbd> steer <kbd>Space</kbd> lift-score</span>
+    </footer>
+  </main>
+  <script src="mechanics.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
