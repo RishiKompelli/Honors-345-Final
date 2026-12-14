@@ -149,6 +149,17 @@ function showDialogue(kicker,title,message,button,action) {
   document.querySelector('#dialogue-button').textContent=button;
   dialogueAction=action; dialogue.hidden=false; modalOpen=true;
 }
+function showEnding() {
+  gameEnded=true;
+  modalOpen=true;
+  dialogue.hidden=true;
+  cadReview.hidden=true;
+  signalHud.hidden=true;
+  caption.hidden=true;
+  endingScreen.hidden=false;
+}
+replayButton.addEventListener('click',()=>window.location.reload());
+
 document.querySelector('#dialogue-button').addEventListener('click',()=>{
   dialogue.hidden=true; modalOpen=false; const action=dialogueAction; dialogueAction=null; if(action) action();
 });
@@ -234,8 +245,7 @@ bridgeCanvas.addEventListener('pointerup',event=>{
   drawBridgeBuilder();
 });
 function drawBridgeBuilder() {
-  const g=bridgeCtx.createLinearGradient(0,0,0,300);g.addColorStop(0,'#9ccbd4');g.addColorStop(1,'#d7c89e');
-  bridgeCtx.fillStyle=g;bridgeCtx.fillRect(0,0,760,300);
+  bridgeCtx.fillStyle='#b3ccd0';bridgeCtx.fillRect(0,0,760,300);
   bridgeCtx.fillStyle='#315746';bridgeCtx.fillRect(0,100,180,126);bridgeCtx.fillStyle='#709367';bridgeCtx.fillRect(0,100,180,13);
   bridgeCtx.fillStyle='#315746';bridgeCtx.fillRect(580,100,180,126);bridgeCtx.fillStyle='#709367';bridgeCtx.fillRect(580,100,180,13);
 
@@ -481,31 +491,25 @@ function update(dt) {
   captionTime=Math.max(0,captionTime-dt);
 }
 
-function drawMountainLayer(color,base,amplitude,step,parallax) {
-  ctx.fillStyle=color; ctx.beginPath(); ctx.moveTo(0,H);
-  for(let x=-step;x<=W+step;x+=step) {
-    const worldX=x+camera*parallax;
-    const peak=base+Math.sin(worldX*.007)*amplitude+Math.sin(worldX*.017)*amplitude*.34;
-    ctx.lineTo(x,peak);
-  }
-  ctx.lineTo(W,H); ctx.closePath(); ctx.fill();
-}
 function drawSky() {
-  const g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,'#75b8d1');g.addColorStop(.68,'#c6d7c5');g.addColorStop(1,'#e4c99f');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-  for(let i=0;i<5;i++) {
-    const x=((i*242-camera*.18)%(W+180)+W+180)%(W+180)-70, y=52+(i%3)*42;
-    ctx.fillStyle='#e9eee0aa';ctx.fillRect(x,y,42,6);ctx.fillRect(x+12,y-5,28,6);ctx.fillRect(x+24,y+6,27,5);
-  }
-  drawMountainLayer('#9bbcc0',270,75,85,.12); drawMountainLayer('#668c91',330,62,75,.24); drawMountainLayer('#426a71',365,45,66,.4);
+  ctx.fillStyle='#9bbbc1';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#89aaa4';
+  ctx.beginPath();ctx.moveTo(0,294);ctx.lineTo(120,250);ctx.lineTo(230,280);ctx.lineTo(360,226);ctx.lineTo(505,282);ctx.lineTo(650,238);ctx.lineTo(790,276);ctx.lineTo(960,232);ctx.lineTo(960,400);ctx.lineTo(0,400);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#708f83';
+  ctx.beginPath();ctx.moveTo(0,340);ctx.lineTo(170,300);ctx.lineTo(310,330);ctx.lineTo(470,286);ctx.lineTo(620,328);ctx.lineTo(790,292);ctx.lineTo(960,330);ctx.lineTo(960,400);ctx.lineTo(0,400);ctx.closePath();ctx.fill();
 }
 function drawPine(x,y,scale,color) {
-  x=Math.round(x);ctx.fillStyle=color;
-  ctx.fillRect(x-2,y,4,22*scale);ctx.fillRect(x-13*scale,y+7*scale,26*scale,5*scale);
-  ctx.fillRect(x-10*scale,y+2*scale,20*scale,5*scale);ctx.fillRect(x-7*scale,y-3*scale,14*scale,6*scale);
+  x=Math.round(x);
+  ctx.fillStyle=color;
+  ctx.fillRect(x-2,y,4,22*scale);
+  ctx.fillRect(x-13*scale,y+7*scale,26*scale,5*scale);
+  ctx.fillRect(x-10*scale,y+2*scale,20*scale,5*scale);
+  ctx.fillRect(x-7*scale,y-3*scale,14*scale,6*scale);
 }
 function drawOpening() {
   drawSky();
-  for(let i=0;i<18;i++) drawPine(i*68-(camera*.5%68),314+(i%3)*8,.9+(i%3)*.13,'#315b57');
+  for(let i=0;i<10;i++) drawPine(i*112-(camera*.28%112),286+(i%3)*14,3.8+(i%2)*.35,'#315b57');
+  for(let i=0;i<15;i++) drawPine(i*78-(camera*.48%78),342+(i%3)*5,2.1+(i%2)*.2,'#294c45');
   ctx.fillStyle='#445649';ctx.fillRect(0,395,W,145);ctx.fillStyle='#a08a68';ctx.fillRect(0,415,W,24);
   ctx.fillStyle='#d4c69c';ctx.fillRect(478-camera,286,94,105);ctx.fillStyle='#817c67';ctx.fillRect(487-camera,295,76,64);
   drawPixelText('CONSTRUCTION',525-camera,320,9,'#273438');
@@ -513,7 +517,8 @@ function drawOpening() {
 }
 function drawCreek() {
   drawSky();
-  for(let i=0;i<22;i++) drawPine(i*58-(camera*.66%58),325+(i%4)*7,.8+(i%4)*.12,'#2c574e');
+  for(let i=0;i<12;i++) drawPine(i*102-(camera*.32%102),286+(i%3)*15,3.5+(i%2)*.4,'#315b57');
+  for(let i=0;i<18;i++) drawPine(i*68-(camera*.62%68),342+(i%3)*6,2+(i%2)*.2,'#294c45');
   // creek gap, broken branches, and the opposite park
   ctx.fillStyle='#3f5c50';ctx.fillRect(0,397,W,143);
   ctx.fillStyle='#d4c69c';ctx.fillRect(82-camera,288,92,102);ctx.fillStyle='#817c67';ctx.fillRect(90-camera,297,76,62);
@@ -542,8 +547,19 @@ function drawCreek() {
   for(const p of [{x:595,y:345,w:95},{x:1035,y:320,w:110}]) {ctx.fillStyle='#926f4b';ctx.fillRect(p.x-camera,p.y,p.w,7);}
 }
 function drawRobot() {
-  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#f2bd72');g.addColorStop(1,'#d77759');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-  drawMountainLayer('#ac7772',300,50,90,.18);
+  ctx.fillStyle='#d9aa70';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#b78461';ctx.fillRect(0,95,W,225);
+  for(let panel=0;panel<8;panel++) {
+    const x=panel*132-camera*.12;
+    ctx.fillStyle=panel%2?'#c89368':'#d5a676';ctx.fillRect(x,108,112,198);
+    ctx.fillStyle='#a9755d';ctx.fillRect(x+8,118,4,178);ctx.fillRect(x+100,118,4,178);
+  }
+  ctx.fillStyle='#ede2bd';ctx.fillRect(360,58,240,74);
+  ctx.fillStyle='#344d52';ctx.fillRect(370,68,220,54);
+  drawPixelText('ROBOTICS · FINAL MATCH',389,78,10,'#f1d392');
+  ctx.fillStyle='#b75e50';ctx.fillRect(390,101,55,7);
+  ctx.fillStyle='#5e8790';ctx.fillRect(455,101,55,7);
+  ctx.fillStyle='#91bda0';ctx.fillRect(520,101,45,7);
   ctx.fillStyle='#624d50';ctx.fillRect(0,400,W,140);
   // field tiles and simple robot illustration
   for(let i=0;i<6;i++){ctx.fillStyle=i%2?'#d7c278':'#eee1aa';ctx.fillRect(i*170-camera*.25,380,170,20);}
@@ -570,7 +586,6 @@ function drawRobot() {
 function drawCad() {
   ctx.fillStyle='#17263b';ctx.fillRect(0,0,W,H);
   for(let x=0;x<W;x+=32){ctx.fillStyle='#243b50';ctx.fillRect(x,0,1,H);}for(let y=0;y<H;y+=32){ctx.fillStyle='#243b50';ctx.fillRect(0,y,W,1);}
-  drawMountainLayer('#2c4b5d',330,45,90,.12);
   ctx.fillStyle='#26394b';ctx.fillRect(0,400,W,140);
   // floating bright CAD parts in a dark screen-like space
   ctx.fillStyle='#7db5ba';ctx.fillRect(180-camera,230,115,58);ctx.fillRect(205-camera,211,65,19);
@@ -582,9 +597,8 @@ function drawCad() {
   ctx.fillStyle='#617f8a';ctx.fillRect(1200-camera,346,26,44);ctx.fillStyle='#dba77d';ctx.fillRect(1204-camera,329,18,18);ctx.fillStyle='#d57768';ctx.fillRect(1195-camera,343,34,6);
 }
 function drawCadDrive() {
-  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#d7d2a6');g.addColorStop(1,'#78917d');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-  ctx.fillStyle='#42634e';ctx.fillRect(0,70,W,470);
-  ctx.fillStyle='#52765a';ctx.fillRect(0,92,W,426);
+  ctx.fillStyle='#b9b999';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#78917d';ctx.fillRect(0,92,W,426);
   for(let x=-camera%80;x<W;x+=80) {ctx.fillStyle='#ffffff0b';ctx.fillRect(x,92,38,426);}
   ctx.strokeStyle='#e2d79c';ctx.lineWidth=3;ctx.setLineDash([18,16]);ctx.beginPath();ctx.moveTo(0,294);ctx.lineTo(W,294);ctx.stroke();ctx.setLineDash([]);
   ctx.fillStyle='#d8d0a2';ctx.fillRect(0,78,W,14);ctx.fillRect(0,518,W,14);
@@ -610,14 +624,14 @@ function drawCadDriveRobot() {
   ctx.fillStyle='#d88e82';ctx.fillRect(x+18,y-7,8,14);
 }
 function drawLab() {
-  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#c7d8d3');g.addColorStop(1,'#b4b8a6');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-  drawMountainLayer('#98b1aa',310,35,100,.1);
-  ctx.fillStyle='#777e77';ctx.fillRect(0,402,W,138);
-  // shelves and scattered projects
-  ctx.fillStyle='#637974';ctx.fillRect(75-camera,178,174,118);ctx.fillStyle='#d6ddd0';ctx.fillRect(92-camera,195,140,83);
-  ctx.fillStyle='#647b83';ctx.fillRect(286-camera,266,83,130);ctx.fillStyle='#293e48';ctx.fillRect(300-camera,284,55,76);
-  ctx.fillStyle='#8a8774';ctx.fillRect(623-camera,244,150,30);ctx.fillRect(640-camera,274,14,84);ctx.fillRect(741-camera,274,14,84);
-  // antenna rail
+  ctx.fillStyle='#c7d3cf';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#a9b7b1';ctx.fillRect(0,310,W,92);
+  ctx.fillStyle='#637974';ctx.fillRect(75-camera,178,174,118);
+  ctx.fillStyle='#d6ddd0';ctx.fillRect(92-camera,195,140,83);
+  ctx.fillStyle='#647b83';ctx.fillRect(286-camera,266,83,130);
+  ctx.fillStyle='#293e48';ctx.fillRect(300-camera,284,55,76);
+  ctx.fillStyle='#8a8774';ctx.fillRect(623-camera,244,150,30);
+  ctx.fillStyle='#666f69';ctx.fillRect(640-camera,274,14,84);ctx.fillRect(741-camera,274,14,84);
   ctx.fillStyle='#495953';ctx.fillRect(205-camera,374,586,7);
   for(const x of [230,490,750]) {ctx.fillStyle='#d3b877';ctx.fillRect(x-camera,360,5,32);}
   const antennaX=labOpened?clamp(player.x,labPositions[0],labPositions[2]):490;
@@ -759,41 +773,23 @@ function updateLevelPanels() {
 }
 function draw() {
   ctx.clearRect(0,0,W,H);
-  if(scene==='opening') drawOpening(); if(scene==='creek') drawCreek(); if(scene==='robot') drawRobot(); if(scene==='cad') cadDriveActive?drawCadDrive():drawCad(); if(scene==='lab') drawLab();
-  if(scene==='cad'&&cadDriveActive)drawCadDriveRobot();else drawPlayer();
-  drawInteractionPrompts();drawHud();updateLevelPanels();
+  if(scene==='opening') drawOpening();
+  if(scene==='creek') drawCreek();
+  if(scene==='robot') drawRobot();
+  if(scene==='cad') cadDriveActive?drawCadDrive():drawCad();
+  if(scene==='lab') drawLab();
+  if(scene==='cad'&&cadDriveActive) drawCadDriveRobot();
+  else drawPlayer();
+  drawInteractionPrompts();
+  drawHud();
+  updateLevelPanels();
   if(!bridgeCanvas.hidden) drawBridgeBuilder();
 }
-function loop(now) {
-  const dt=(now-lastTime)/1000||0; lastTime=now; update(dt); draw(); requestAnimationFrame(loop);
-}
-requestAnimationFrame(loop);
 
-const endingMessages=[
-  'Still building: every answer can become someone else’s starting point.',
-  'The bridge was gone. All that remained was a city sign: “Construction.”',
-  'In this scene, I am standing at the place where the crossing used to be.',
-  'Walk left down the trail. The screen will rewind to when the creek and the bridge were still there.'
-];
-let endingStep=0;
-function showEnding() {
-  modalOpen=true;
-  endingScreen.hidden=false;
-  endingStep=0;
-  captionTime=0;
-  drawEnding();
+function frame(time) {
+  requestAnimationFrame(frame);
+  update((time-lastTime)/1000);
+  draw();
+  lastTime=time;
 }
-function drawEnding() {
-  const message=endingMessages[endingStep];
-  ctx.fillStyle='#17263b';ctx.fillRect(0,0,W,H);
-  ctx.fillStyle='#e4c99f';ctx.font='bold 24px monospace';ctx.textAlign='center';
-  ctx.fillText(message,Math.round(W/2),Math.round(H/2));
-}
-document.querySelector('#ending-screen').addEventListener('click',()=>{
-  endingStep++;
-  if(endingStep===endingMessages.length) {
-    endingScreen.hidden=true;
-    return;
-  }
-  drawEnding();
-});
+requestAnimationFrame(frame);
